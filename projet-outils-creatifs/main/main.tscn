@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://3dvojmtln4e2" path="res://entities/player/player.tscn" id="1_53q0u"]
 [ext_resource type="Script" uid="uid://pm8amcurnhfg" path="res://main/main.gd" id="1_pjrb6"]
+[ext_resource type="PackedScene" uid="uid://cnag1krgo7fqe" path="res://entities/collectibles/coin/coin.tscn" id="3_c651c"]
+[ext_resource type="PackedScene" uid="uid://j44blq15qn0r" path="res://entities/collectibles/health_potion/health_potion.tscn" id="4_3wy1v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_53q0u"]
 size = Vector2(800, 40)
@@ -32,3 +34,14 @@ position = Vector2(0, 800)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=440668385]
 shape = SubResource("WorldBoundaryShape2D_4s2n3")
+
+[node name="Collectibles" type="Node2D" parent="." unique_id=1203309120]
+
+[node name="Coin" parent="Collectibles" unique_id=631489464 instance=ExtResource("3_c651c")]
+position = Vector2(281, 306)
+
+[node name="Coin2" parent="Collectibles" unique_id=1939726210 instance=ExtResource("3_c651c")]
+position = Vector2(722, 320)
+
+[node name="HealthPotion" parent="Collectibles" unique_id=2035022515 instance=ExtResource("4_3wy1v")]
+position = Vector2(831, 318)

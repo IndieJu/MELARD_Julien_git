@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cnag1krgo7fqe"]
+
+[ext_resource type="Script" uid="uid://ccvprj7i11efp" path="res://entities/collectibles/coin/coin.gd" id="1_hii72"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s2n3"]
+size = Vector2(24, 24)
+
+[node name="Coin" type="Area2D" unique_id=631489464]
+script = ExtResource("1_hii72")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=172254021]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=563574325]
+shape = SubResource("RectangleShape2D_4s2n3")
