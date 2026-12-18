@@ -8,6 +8,13 @@ signal died
 ## Emitted when the number of health points changes.
 signal health_points_changed(new_health_points: int, maximum_health_points: int)
 
+enum State {
+	IDLE,
+	RUN,
+	JUMP,
+	FALL,
+	DEAD,
+}
 
 ## Speed of the player on the horizontal axis, in pixels per second.
 @export var horizontal_movement_speed: float = 300.0
@@ -17,19 +24,26 @@ signal health_points_changed(new_health_points: int, maximum_health_points: int)
 ## Health point at the start of the level.
 @export var maximum_health_points: int = 3
 
-@onready var _current_health_points: int = maximum_health_points
+var _current_state: State = State.IDLE
 
+@onready var _sprite: Sprite2D = $Sprite2D
+@onready var _current_health_points: int = maximum_health_points
 @onready var _start_position: Vector2 = position
 
+
 func _ready() -> void:
-	# The main scene connects this signal after the player is ready so i wait before we send the first value.
+	# The main scene connects this signal after the player is ready so I wait before we send the first value.
 	health_points_changed.emit.call_deferred(_current_health_points, maximum_health_points)
 	
 func _physics_process(delta: float) -> void:
-	_apply_gravity_to_velocity(delta)
-	_start_jump_if_possible()
-	_update_horizontal_velocity()
+	_apply_gravity_to_velocity(delta) # Should still fall even if dead
+	if _is_alive():
+		_start_jump_if_possible()
+		_update_horizontal_velocity()
+	
 	move_and_slide()
+	_update_current_state()
+	_update_sprite_color()
 
 
 func return_to_start_position() -> void:
@@ -41,7 +55,7 @@ func return_to_start_position() -> void:
 func lose_health_points(lost_health_points: int) -> void:
 	if not _is_alive():
 		return
-	assert(lost_health_points > 0, "Lost health points must be positive.") # Not used in released game
+	assert(lost_health_points > 0, "Lost health points must be positive.")
 	_current_health_points = maxi(_current_health_points - lost_health_points, 0)
 	health_points_changed.emit(_current_health_points, maximum_health_points)
 	if _current_health_points == 0:
@@ -73,7 +87,7 @@ func _apply_gravity_to_velocity(delta: float) -> void:
 
 
 func _start_jump_if_possible() -> void:
-	if is_on_floor() and Input.is_action_just_pressed("jump"): # the Y axis goes down
+	if is_on_floor() and Input.is_action_just_pressed("jump"):
 		velocity.y = -jump_speed
 
 
@@ -84,3 +98,30 @@ func _update_horizontal_velocity() -> void:
 
 func _is_alive() -> bool:
 	return _current_health_points > 0
+
+func _update_current_state() -> void:
+	if not _is_alive():
+		_current_state = State.DEAD
+	elif not is_on_floor():
+		if velocity.y < 0.0:
+			_current_state = State.JUMP
+		else:
+			_current_state = State.FALL
+	elif velocity.x != 0.0:
+		_current_state = State.RUN
+	else:
+		_current_state = State.IDLE
+		
+# Temp colors, will be replaced with the animation
+func _update_sprite_color() -> void:
+	match _current_state:
+		State.IDLE:
+			_sprite.modulate = Color.WHITE
+		State.RUN:
+			_sprite.modulate = Color.GREEN
+		State.JUMP:
+			_sprite.modulate = Color.MAGENTA
+		State.FALL:
+			_sprite.modulate = Color.RED
+		State.DEAD:
+			_sprite.modulate = Color.BLACK
