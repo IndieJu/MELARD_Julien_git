@@ -5,12 +5,12 @@ extends CharacterBody2D
 
 
 func _physics_process(_delta: float) -> void:
-	_move_horizontal()
+	_velocity_horizontal()
 	
 	move_and_slide()
 
 
-func _move_horizontal() -> void:
+func _velocity_horizontal() -> void:
 	
 	var horizontal_direction: float = Input.get_axis("move_left", "move_right")
 	velocity.x = horizontal_direction * horizontal_movement_speed
