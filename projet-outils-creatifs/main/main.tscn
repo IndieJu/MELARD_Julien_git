@@ -2,7 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://3dvojmtln4e2" path="res://player/player.tscn" id="1_53q0u"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_53q0u"]
+size = Vector2(193, 40)
+
 [node name="Main" type="Node2D" unique_id=341716921]
 
+[node name="Floor" type="StaticBody2D" parent="." unique_id=671723676]
+position = Vector2(570, 384)
+
+[node name="ColorRect" type="ColorRect" parent="Floor" unique_id=975625350]
+offset_left = -98.0
+offset_top = -19.0
+offset_right = 95.0
+offset_bottom = 21.0
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1250865077]
+shape = SubResource("RectangleShape2D_53q0u")
+
 [node name="Player" parent="." unique_id=802557460 instance=ExtResource("1_53q0u")]
-position = Vector2(572, 300)
+position = Vector2(576, 117)
