@@ -35,13 +35,13 @@ position = Vector2(0, 800)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=440668385]
 shape = SubResource("WorldBoundaryShape2D_4s2n3")
 
-[node name="Collectibles" type="Node2D" parent="." unique_id=1203309120]
+[node name="CollectiblesInLevel" type="Node2D" parent="." unique_id=1203309120]
 
-[node name="Coin" parent="Collectibles" unique_id=631489464 instance=ExtResource("3_c651c")]
+[node name="Coin" parent="CollectiblesInLevel" unique_id=631489464 instance=ExtResource("3_c651c")]
 position = Vector2(281, 306)
 
-[node name="Coin2" parent="Collectibles" unique_id=1939726210 instance=ExtResource("3_c651c")]
+[node name="Coin2" parent="CollectiblesInLevel" unique_id=1939726210 instance=ExtResource("3_c651c")]
 position = Vector2(722, 320)
 
-[node name="HealthPotion" parent="Collectibles" unique_id=2035022515 instance=ExtResource("4_3wy1v")]
+[node name="HealthPotion" parent="CollectiblesInLevel" unique_id=2035022515 instance=ExtResource("4_3wy1v")]
 position = Vector2(831, 318)

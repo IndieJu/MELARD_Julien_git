@@ -5,7 +5,7 @@ var _collected_health_potion_count: int = 0
 
 @onready var _player: Player = $Player
 @onready var _fall_zone: Area2D = $FallZone
-@onready var _collectibles: Node2D = $Collectibles
+@onready var _collectibles: Node2D = $CollectiblesInLevel
 
 
 func _ready() -> void:
