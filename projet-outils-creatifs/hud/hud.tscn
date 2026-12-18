@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d3b4o8guiaf7b"]
+
+[ext_resource type="Script" uid="uid://ddrbqun70i8k7" path="res://hud/hud.gd" id="1_6ca3a"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1633696666]
+script = ExtResource("1_6ca3a")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=988251076]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HealthPointsLabel" type="Label" parent="MarginContainer" unique_id=1756988365]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 25
+
+[node name="CoinCountLabel" type="Label" parent="MarginContainer" unique_id=2067084191]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 25

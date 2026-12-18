@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://3dvojmtln4e2" path="res://entities/player/player.tscn" id="1_53q0u"]
 [ext_resource type="Script" uid="uid://pm8amcurnhfg" path="res://main/main.gd" id="1_pjrb6"]
+[ext_resource type="PackedScene" uid="uid://d3b4o8guiaf7b" path="res://hud/hud.tscn" id="2_3wy1v"]
 [ext_resource type="PackedScene" uid="uid://cnag1krgo7fqe" path="res://entities/collectibles/coin/coin.tscn" id="3_c651c"]
 [ext_resource type="PackedScene" uid="uid://j44blq15qn0r" path="res://entities/collectibles/health_potion/health_potion.tscn" id="4_3wy1v"]
 
@@ -12,6 +13,8 @@ size = Vector2(800, 40)
 
 [node name="Main" type="Node2D" unique_id=341716921]
 script = ExtResource("1_pjrb6")
+
+[node name="Hud" parent="." unique_id=1633696666 instance=ExtResource("2_3wy1v")]
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=671723676]
 position = Vector2(570, 384)

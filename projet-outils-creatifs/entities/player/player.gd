@@ -5,21 +5,26 @@ extends CharacterBody2D
 ## Emitted when the player has no hp left.
 signal died
 
+## Emitted when the number of health points changes.
+signal health_points_changed(new_health_points: int, maximum_health_points: int)
+
+
 ## Speed of the player on the horizontal axis, in pixels per second.
 @export var horizontal_movement_speed: float = 300.0
 ## Speed of the player at the start of a jump, in pixels per second.
 @export var jump_speed: float = 500.0
 
-## Health point at the start of the level
+## Health point at the start of the level.
 @export var maximum_health_points: int = 3
 
 @onready var _current_health_points: int = maximum_health_points
 
 @onready var _start_position: Vector2 = position
 
-
-
-
+func _ready() -> void:
+	# The main scene connects this signal after the player is ready so i wait before we send the first value.
+	health_points_changed.emit.call_deferred(_current_health_points, maximum_health_points)
+	
 func _physics_process(delta: float) -> void:
 	_apply_gravity_to_velocity(delta)
 	_start_jump_if_possible()
@@ -38,9 +43,10 @@ func lose_health_points(lost_health_points: int) -> void:
 		return
 	assert(lost_health_points > 0, "Lost health points must be positive.") # Not used in released game
 	_current_health_points = maxi(_current_health_points - lost_health_points, 0)
-	print("Health points: ", _current_health_points)
+	health_points_changed.emit(_current_health_points, maximum_health_points)
 	if _current_health_points == 0:
 		died.emit()
+	
 
 
 ## Gives hp back to the player.
@@ -52,7 +58,7 @@ func restore_health_points(restored_health_points: int) -> void:
 		_current_health_points + restored_health_points,
 		maximum_health_points
 	)
-	print("Health points: ", _current_health_points)
+	health_points_changed.emit(_current_health_points, maximum_health_points)
 
 
 ## Returns true if the player can receive health points
