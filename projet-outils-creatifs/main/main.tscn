@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://bd4y2q0ikuveq"]
 
 [ext_resource type="PackedScene" uid="uid://3dvojmtln4e2" path="res://player/player.tscn" id="1_53q0u"]
+[ext_resource type="Script" uid="uid://pm8amcurnhfg" path="res://main/main.gd" id="1_pjrb6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_53q0u"]
 size = Vector2(800, 40)
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4s2n3"]
+
 [node name="Main" type="Node2D" unique_id=341716921]
+script = ExtResource("1_pjrb6")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=671723676]
 position = Vector2(570, 384)
@@ -22,3 +26,9 @@ shape = SubResource("RectangleShape2D_53q0u")
 
 [node name="Player" parent="." unique_id=802557460 instance=ExtResource("1_53q0u")]
 position = Vector2(576, 117)
+
+[node name="FallZone" type="Area2D" parent="." unique_id=118298498]
+position = Vector2(0, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=440668385]
+shape = SubResource("WorldBoundaryShape2D_4s2n3")
