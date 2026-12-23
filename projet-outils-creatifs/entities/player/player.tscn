@@ -4,16 +4,16 @@
 [ext_resource type="SpriteFrames" uid="uid://c7lyeal7he2vt" path="res://entities/player/player_animations.tres" id="2_abrql"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqu6x"]
-size = Vector2(64, 64)
+size = Vector2(17, 33)
 
 [node name="Player" type="CharacterBody2D" unique_id=802557460]
 script = ExtResource("1_rkbax")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1095186452]
-position = Vector2(0, -40)
-scale = Vector2(2, 2)
+position = Vector2(0, -20)
 sprite_frames = ExtResource("2_abrql")
-animation = &"new_animation"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718020623]
+position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_kqu6x")

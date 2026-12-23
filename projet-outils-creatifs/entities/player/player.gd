@@ -17,10 +17,10 @@ enum State {
 }
 
 ## Speed of the player on the horizontal axis, in pixels per second.
-@export var horizontal_movement_speed: float = 300.0
+@export var horizontal_movement_speed: float = 150.0
 ## Speed of the player at the start of a jump, in pixels per second.
-@export var jump_speed: float = 500.0
-@export var jump_transition_speed: float = 250.0
+@export var jump_speed: float = 250.0
+@export var jump_transition_speed: float = 125.0
 
 ## Health point at the start of the level.
 @export var maximum_health_points: int = 3
