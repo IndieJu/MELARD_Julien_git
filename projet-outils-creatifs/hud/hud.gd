@@ -1,15 +1,18 @@
 class_name Hud
 extends CanvasLayer
 
-@onready var _health_points_label: Label = $MarginContainer/HealthPointsLabel
-@onready var _coin_count_label: Label = $MarginContainer/CoinCountLabel
+@onready var _hearts: Node2D = %Hearts
+@onready var _diamond_count_label: Label = %DiamondCountLabel
 
 
-## Shows the health points of the player.
-func update_health_points(current_health_points: int, maximum_health_points: int) -> void:
-	_health_points_label.text = "Health: %d / %d" % [current_health_points, maximum_health_points]
+
+## Shows one heart for each hp
+func update_health_points(current_health_points: int) -> void:
+	for heart_index: int in _hearts.get_child_count():
+		var heart: AnimatedSprite2D = _hearts.get_child(heart_index)
+		heart.visible = heart_index < current_health_points
 
 
-## Shows the number of collected coins.
-func update_coin_count(coin_count: int) -> void:
-	_coin_count_label.text = "Coins: %d" % coin_count
+## Shows the number of collected diamonds
+func update_diamond_count(diamond_count: int) -> void:
+	_diamond_count_label.text = str(diamond_count)

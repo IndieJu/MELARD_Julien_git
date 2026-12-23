@@ -1,4 +1,4 @@
-class_name HealthPotion
+class_name Heart
 extends Collectible
 
 ## Hp that the player gets back.

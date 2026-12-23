@@ -3,7 +3,7 @@ extends Node2D
 ## Health points that the player loses after a fall.
 @export var health_points_lost_after_fall: int = 1
 
-var _collected_coin_count: int = 0
+var _collected_diamonds_count: int = 0
 
 
 @onready var _hud: Hud = $Hud
@@ -19,7 +19,7 @@ func _ready() -> void:
 	for collectible: Collectible in _collectibles.get_children():
 		collectible.collected.connect(_on_collectible_collected)
 	
-	_hud.update_coin_count(_collected_coin_count)
+	_hud.update_diamond_count(_collected_diamonds_count)
 	# The hud update for the health points is managed in the player script
 
 func _on_player_died() -> void:
@@ -33,9 +33,9 @@ func _on_fall_zone_body_entered(body: Node2D) -> void:
 
 
 func _on_collectible_collected(collectible: Collectible) -> void:
-	if collectible is Coin:
-		_collected_coin_count += 1
-		_hud.update_coin_count(_collected_coin_count)
-	elif collectible is HealthPotion:
-		var health_potion: HealthPotion = collectible as HealthPotion
-		_player.restore_health_points(health_potion.restored_health_points)
+	if collectible is Diamond:
+		_collected_diamonds_count += 1
+		_hud.update_diamond_count(_collected_diamonds_count)
+	elif collectible is Heart:
+		var heart: Heart = collectible as Heart
+		_player.restore_health_points(heart.restored_health_points)

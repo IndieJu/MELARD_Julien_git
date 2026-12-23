@@ -13,6 +13,7 @@ script = ExtResource("1_rkbax")
 position = Vector2(0, -20)
 sprite_frames = ExtResource("2_abrql")
 animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718020623]
 position = Vector2(-0.5, -0.5)

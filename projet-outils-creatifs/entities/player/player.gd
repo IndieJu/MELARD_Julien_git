@@ -6,7 +6,7 @@ extends CharacterBody2D
 signal died
 
 ## Emitted when the number of health points changes.
-signal health_points_changed(new_health_points: int, maximum_health_points: int)
+signal health_points_changed(new_health_points: int)
 
 enum State {
 	IDLE,
@@ -34,7 +34,7 @@ var _current_state: State = State.IDLE
 
 func _ready() -> void:
 	# The main scene connects this signal after the player is ready so I wait before we send the first value.
-	health_points_changed.emit.call_deferred(_current_health_points, maximum_health_points)
+	health_points_changed.emit.call_deferred(_current_health_points)
 	
 func _physics_process(delta: float) -> void:
 	_apply_gravity_to_velocity(delta) # Should still fall even if dead
@@ -59,7 +59,7 @@ func lose_health_points(lost_health_points: int) -> void:
 		return
 	assert(lost_health_points > 0, "Lost health points must be positive.")
 	_current_health_points = maxi(_current_health_points - lost_health_points, 0)
-	health_points_changed.emit(_current_health_points, maximum_health_points)
+	health_points_changed.emit(_current_health_points)
 	if _current_health_points == 0:
 		died.emit()
 	
@@ -74,7 +74,7 @@ func restore_health_points(restored_health_points: int) -> void:
 		_current_health_points + restored_health_points,
 		maximum_health_points
 	)
-	health_points_changed.emit(_current_health_points, maximum_health_points)
+	health_points_changed.emit(_current_health_points)
 
 
 ## Returns true if the player can receive health points

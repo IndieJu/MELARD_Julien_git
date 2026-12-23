@@ -1,2 +1,2 @@
-class_name Coin
+class_name Diamond
 extends Collectible

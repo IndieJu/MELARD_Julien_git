@@ -332,11 +332,6 @@ animations = [{
 "name": &"jump_transition",
 "speed": 10.0
 }, {
-"frames": [],
-"loop": 1,
-"name": &"new_animation",
-"speed": 5.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3wlsy")
