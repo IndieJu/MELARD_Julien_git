@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ccvprj7i11efp" path="res://entities/collectibles/diamond/diamond.gd" id="1_hii72"]
 [ext_resource type="Texture2D" uid="uid://dnbjle2hj6kpr" path="res://entities/collectibles/diamond/sprites/diamond.png" id="2_20jqy"]
+[ext_resource type="AudioStream" uid="uid://ylgjbigj06w8" path="res://entities/collectibles/diamond/sounds/diamond_collected.ogg" id="3_rhhko"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rhhko"]
 atlas = ExtResource("2_20jqy")
@@ -96,3 +97,6 @@ frame_progress = 0.92638165
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=563574325]
 shape = SubResource("RectangleShape2D_4s2n3")
+
+[node name="CollectedSound" type="AudioStreamPlayer" parent="." unique_id=1156184130]
+stream = ExtResource("3_rhhko")

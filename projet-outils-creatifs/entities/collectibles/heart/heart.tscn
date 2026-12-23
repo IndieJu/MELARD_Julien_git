@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dlc4fj17o7f3a" path="res://entities/collectibles/heart/heart.gd" id="1_uaeef"]
 [ext_resource type="Texture2D" uid="uid://ckbpyxxjuo424" path="res://entities/collectibles/heart/sprites/heart.png" id="2_3dwd6"]
+[ext_resource type="AudioStream" uid="uid://bmvd322ynyurx" path="res://entities/collectibles/heart/sounds/heart_collected.ogg" id="3_d771k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d771k"]
 atlas = ExtResource("2_3dwd6")
@@ -82,3 +83,6 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=563574325]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_4s2n3")
+
+[node name="CollectedSound" type="AudioStreamPlayer" parent="." unique_id=866322900]
+stream = ExtResource("3_d771k")

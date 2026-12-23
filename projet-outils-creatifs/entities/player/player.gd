@@ -31,6 +31,9 @@ var _current_state: State = State.IDLE
 @onready var _current_health_points: int = maximum_health_points
 @onready var _start_position: Vector2 = position
 
+@onready var _jump_sound: AudioStreamPlayer = $JumpSound
+@onready var _hurt_sound: AudioStreamPlayer = $HurtSound
+@onready var _death_sound: AudioStreamPlayer = $DeathSound
 
 func _ready() -> void:
 	# The main scene connects this signal after the player is ready so I wait before we send the first value.
@@ -61,9 +64,10 @@ func lose_health_points(lost_health_points: int) -> void:
 	_current_health_points = maxi(_current_health_points - lost_health_points, 0)
 	health_points_changed.emit(_current_health_points)
 	if _current_health_points == 0:
+		_death_sound.play()
 		died.emit()
-	
-
+	else:
+		_hurt_sound.play()
 
 ## Gives hp back to the player.
 func restore_health_points(restored_health_points: int) -> void:
@@ -91,6 +95,7 @@ func _apply_gravity_to_velocity(delta: float) -> void:
 func _start_jump_if_possible() -> void:
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
 		velocity.y = -jump_speed
+		_jump_sound.play()
 
 
 func _update_horizontal_velocity() -> void:

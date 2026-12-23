@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ds3j7ldv4v2yx" path="res://entities/player/player.gd" id="1_rkbax"]
 [ext_resource type="SpriteFrames" uid="uid://c7lyeal7he2vt" path="res://entities/player/player_animations.tres" id="2_abrql"]
+[ext_resource type="AudioStream" uid="uid://bjmafr4vn2hm8" path="res://entities/player/sounds/jump.ogg" id="3_sglur"]
+[ext_resource type="AudioStream" uid="uid://dobf4awvubksg" path="res://entities/player/sounds/hurt.ogg" id="4_bls4j"]
+[ext_resource type="AudioStream" uid="uid://b24j25mafhrrk" path="res://entities/player/sounds/death.ogg" id="5_fkugw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqu6x"]
 size = Vector2(17, 33)
@@ -18,3 +21,12 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718020623]
 position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_kqu6x")
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=825537286]
+stream = ExtResource("3_sglur")
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=608828266]
+stream = ExtResource("4_bls4j")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=1304688772]
+stream = ExtResource("5_fkugw")
