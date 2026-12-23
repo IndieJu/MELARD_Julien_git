@@ -20,13 +20,14 @@ enum State {
 @export var horizontal_movement_speed: float = 300.0
 ## Speed of the player at the start of a jump, in pixels per second.
 @export var jump_speed: float = 500.0
+@export var jump_transition_speed: float = 250.0
 
 ## Health point at the start of the level.
 @export var maximum_health_points: int = 3
 
 var _current_state: State = State.IDLE
 
-@onready var _sprite: Sprite2D = $Sprite2D
+@onready var _animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _current_health_points: int = maximum_health_points
 @onready var _start_position: Vector2 = position
 
@@ -43,7 +44,8 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	_update_current_state()
-	_update_sprite_color()
+	_update_sprite_direction()
+	_update_animation()
 
 
 func return_to_start_position() -> void:
@@ -112,16 +114,28 @@ func _update_current_state() -> void:
 	else:
 		_current_state = State.IDLE
 		
-# Temp colors, will be replaced with the animation
-func _update_sprite_color() -> void:
+func _update_sprite_direction() -> void:
+	if velocity.x != 0.0:
+		_animated_sprite.flip_h = velocity.x < 0.0
+
+
+func _update_animation() -> void:
+	var animation_name: StringName = _get_animation_name()
+	if _animated_sprite.animation != animation_name:
+		_animated_sprite.play(animation_name)
+
+
+func _get_animation_name() -> StringName:
 	match _current_state:
-		State.IDLE:
-			_sprite.modulate = Color.WHITE
 		State.RUN:
-			_sprite.modulate = Color.GREEN
+			return &"run"
 		State.JUMP:
-			_sprite.modulate = Color.MAGENTA
+			if velocity.y < -jump_transition_speed:
+				return &"jump_start"
+			return &"jump_transition"
 		State.FALL:
-			_sprite.modulate = Color.RED
+			return &"fall"
 		State.DEAD:
-			_sprite.modulate = Color.BLACK
+			return &"dead"
+		_:
+			return &"idle"
