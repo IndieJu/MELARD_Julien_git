@@ -33,6 +33,7 @@ var _current_state: State = State.IDLE
 var _can_double_jump: bool = false
 
 @onready var _animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _double_jump_effect: AnimatedSprite2D = $DoubleJumpEffect
 
 @onready var _current_health_points: int = maximum_health_points
 
@@ -121,11 +122,21 @@ func _start_jump_if_possible() -> void:
 	elif _can_double_jump:
 		_can_double_jump = false
 		_start_jump()
+		_play_double_jump_effect()
 
 
 func _start_jump() -> void:
 	velocity.y = -jump_speed
 	_jump_sound.play()
+	
+	
+func _play_double_jump_effect() -> void:
+	# The effect stays where the jump starts, so we move it only once.
+	_double_jump_effect.global_position = global_position
+	_double_jump_effect.show()
+	_double_jump_effect.play()
+	await _double_jump_effect.animation_finished
+	_double_jump_effect.hide()
 
 
 func _update_horizontal_velocity() -> void:

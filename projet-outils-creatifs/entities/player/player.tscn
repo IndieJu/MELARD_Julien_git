@@ -8,6 +8,78 @@
 [ext_resource type="AudioStream" uid="uid://dobf4awvubksg" path="res://entities/player/sounds/hurt.ogg" id="4_bls4j"]
 [ext_resource type="AudioStream" uid="uid://1fb41yici47j" path="res://entities/player/sounds/footstep/footstep03.ogg" id="4_wvtmh"]
 [ext_resource type="AudioStream" uid="uid://b24j25mafhrrk" path="res://entities/player/sounds/death.ogg" id="5_fkugw"]
+[ext_resource type="Texture2D" uid="uid://camvkcs6qyuk4" path="res://entities/player/sprites/vfx/double_jump_vfx.png" id="6_bectd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvtmh"]
+atlas = ExtResource("6_bectd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7thud"]
+atlas = ExtResource("6_bectd")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1qjk"]
+atlas = ExtResource("6_bectd")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3ovn"]
+atlas = ExtResource("6_bectd")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afbqv"]
+atlas = ExtResource("6_bectd")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx6sm"]
+atlas = ExtResource("6_bectd")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqrof"]
+atlas = ExtResource("6_bectd")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wlsy"]
+atlas = ExtResource("6_bectd")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2kln"]
+atlas = ExtResource("6_bectd")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4s2n3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvtmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7thud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1qjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3ovn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afbqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx6sm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqrof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wlsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2kln")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqu6x"]
 size = Vector2(17, 33)
@@ -21,6 +93,11 @@ position = Vector2(0, -20)
 sprite_frames = ExtResource("2_abrql")
 animation = &"idle"
 autoplay = "idle"
+
+[node name="DoubleJumpEffect" type="AnimatedSprite2D" parent="." unique_id=1911036068]
+visible = false
+sprite_frames = SubResource("SpriteFrames_4s2n3")
+offset = Vector2(0, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718020623]
 position = Vector2(-0.5, -0.5)
