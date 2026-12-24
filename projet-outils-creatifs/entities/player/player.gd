@@ -115,7 +115,7 @@ func _start_jump_if_possible() -> void:
 
 
 func _update_horizontal_velocity() -> void:
-	var horizontal_direction: float = Input.get_axis("move_left", "move_right")
+	var horizontal_direction: float = signf(Input.get_axis("move_left", "move_right"))
 	velocity.x = horizontal_direction * horizontal_movement_speed
 
 
