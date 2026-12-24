@@ -40,7 +40,12 @@ var _current_state: State = State.IDLE
 @onready var _jump_sound: AudioStreamPlayer = $JumpSound
 @onready var _hurt_sound: AudioStreamPlayer = $HurtSound
 @onready var _death_sound: AudioStreamPlayer = $DeathSound
+
 @onready var _footstep_sound: AudioStreamPlayer = $FootstepSound
+## Lower pitch of the footsteps.
+@export var minimum_footstep_pitch: float = 0.95
+## Highest pitch of the footsteps
+@export var maximum_footstep_pitch: float = 1.05
 
 func _ready() -> void:
 	_animated_sprite.frame_changed.connect(_on_sprite_frame_changed)
@@ -159,6 +164,7 @@ func _get_animation_name() -> StringName:
 
 func _play_random_footstep_sound() -> void:
 	_footstep_sound.stream = footstep_sounds.pick_random()
+	_footstep_sound.pitch_scale = randf_range(minimum_footstep_pitch, maximum_footstep_pitch)
 	_footstep_sound.play()
 	
 

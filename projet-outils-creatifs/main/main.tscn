@@ -43,5 +43,26 @@ position = Vector2(209, 133)
 [node name="Diamond2" parent="CollectiblesInLevel" unique_id=1939726210 instance=ExtResource("3_c651c")]
 position = Vector2(367, 74)
 
+[node name="Diamond3" parent="CollectiblesInLevel" unique_id=1731490772 instance=ExtResource("3_c651c")]
+position = Vector2(354, 271)
+
+[node name="Diamond4" parent="CollectiblesInLevel" unique_id=508934296 instance=ExtResource("3_c651c")]
+position = Vector2(380, 273)
+
+[node name="Diamond5" parent="CollectiblesInLevel" unique_id=1173527352 instance=ExtResource("3_c651c")]
+position = Vector2(406, 272)
+
+[node name="Diamond6" parent="CollectiblesInLevel" unique_id=2066565297 instance=ExtResource("3_c651c")]
+position = Vector2(435, 273)
+
+[node name="Diamond7" parent="CollectiblesInLevel" unique_id=923475630 instance=ExtResource("3_c651c")]
+position = Vector2(464, 273)
+
+[node name="Diamond8" parent="CollectiblesInLevel" unique_id=45460903 instance=ExtResource("3_c651c")]
+position = Vector2(495, 272)
+
+[node name="Diamond9" parent="CollectiblesInLevel" unique_id=1078894259 instance=ExtResource("3_c651c")]
+position = Vector2(526, 272)
+
 [node name="Heart" parent="CollectiblesInLevel" unique_id=2035022515 instance=ExtResource("4_3wy1v")]
 position = Vector2(530, 167)
