@@ -30,6 +30,7 @@ const FOOTSTEP_FRAMES: Array[int] = [0, 4]
 @export var footstep_sounds: Array[AudioStream] = []
 
 var _current_state: State = State.IDLE
+var _can_double_jump: bool = false
 
 @onready var _animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -109,9 +110,22 @@ func _apply_gravity_to_velocity(delta: float) -> void:
 
 
 func _start_jump_if_possible() -> void:
-	if is_on_floor() and Input.is_action_just_pressed("jump"):
-		velocity.y = -jump_speed
-		_jump_sound.play()
+	if is_on_floor():
+		_can_double_jump = true
+
+	if not Input.is_action_just_pressed("jump"):
+		return
+
+	if is_on_floor():
+		_start_jump()
+	elif _can_double_jump:
+		_can_double_jump = false
+		_start_jump()
+
+
+func _start_jump() -> void:
+	velocity.y = -jump_speed
+	_jump_sound.play()
 
 
 func _update_horizontal_velocity() -> void:
