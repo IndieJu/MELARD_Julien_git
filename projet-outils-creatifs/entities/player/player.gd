@@ -16,6 +16,9 @@ enum State {
 	DEAD,
 }
 
+## Manual chek of the animation needed to see in which frame the foot touch the ground
+const FOOTSTEP_FRAMES: Array[int] = [0, 4]
+
 ## Speed of the player on the horizontal axis, in pixels per second.
 @export var horizontal_movement_speed: float = 150.0
 ## Speed of the player at the start of a jump, in pixels per second.
@@ -24,20 +27,28 @@ enum State {
 
 ## Health point at the start of the level.
 @export var maximum_health_points: int = 3
+@export var footstep_sounds: Array[AudioStream] = []
 
 var _current_state: State = State.IDLE
 
 @onready var _animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 @onready var _current_health_points: int = maximum_health_points
+
 @onready var _start_position: Vector2 = position
 
 @onready var _jump_sound: AudioStreamPlayer = $JumpSound
 @onready var _hurt_sound: AudioStreamPlayer = $HurtSound
 @onready var _death_sound: AudioStreamPlayer = $DeathSound
+@onready var _footstep_sound: AudioStreamPlayer = $FootstepSound
 
 func _ready() -> void:
+	_animated_sprite.frame_changed.connect(_on_sprite_frame_changed)
+	
 	# The main scene connects this signal after the player is ready so I wait before we send the first value.
 	health_points_changed.emit.call_deferred(_current_health_points)
+	
+
 	
 func _physics_process(delta: float) -> void:
 	_apply_gravity_to_velocity(delta) # Should still fall even if dead
@@ -144,3 +155,13 @@ func _get_animation_name() -> StringName:
 			return &"dead"
 		_:
 			return &"idle"
+
+
+func _play_random_footstep_sound() -> void:
+	_footstep_sound.stream = footstep_sounds.pick_random()
+	_footstep_sound.play()
+	
+
+func _on_sprite_frame_changed() -> void:
+	if _animated_sprite.animation == &"run" and _animated_sprite.frame in FOOTSTEP_FRAMES:
+		_play_random_footstep_sound()
