@@ -36,3 +36,5 @@ stream = ExtResource("4_bls4j")
 stream = ExtResource("5_fkugw")
 
 [node name="FootstepSound" type="AudioStreamPlayer" parent="." unique_id=445943660]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=754382248]
