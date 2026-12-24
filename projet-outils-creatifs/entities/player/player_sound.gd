@@ -7,10 +7,10 @@ extends Node
 ## Highest pitch of the footsteps
 @export var maximum_footstep_pitch: float = 1.05
 
+@onready var _attack_sound: AudioStreamPlayer = $AttackSound
 @onready var _jump_sound: AudioStreamPlayer = $JumpSound
 @onready var _hurt_sound: AudioStreamPlayer = $HurtSound
 @onready var _death_sound: AudioStreamPlayer = $DeathSound
-
 @onready var _footstep_sound: AudioStreamPlayer = $FootstepSound
 
 
@@ -25,6 +25,8 @@ func play_hurt_sound() -> void:
 func play_death_sound() -> void:
 	_death_sound.play()
 
+func play_attack_sound() -> void:
+	_attack_sound.play()
 
 func play_random_footstep_sound() -> void:
 	_footstep_sound.stream = footstep_sounds.pick_random()

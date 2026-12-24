@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bdpr8u5dixneb" path="res://entities/player/player_visual.gd" id="5_wvtmh"]
 [ext_resource type="Texture2D" uid="uid://camvkcs6qyuk4" path="res://entities/player/sprites/vfx/double_jump_vfx.png" id="6_bectd"]
 [ext_resource type="Script" uid="uid://dp73p7uolwvhh" path="res://entities/player/player_sound.gd" id="8_7thud"]
+[ext_resource type="AudioStream" uid="uid://cx6iarj5rpe3q" path="res://entities/player/sounds/attack.ogg" id="9_a1qjk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wvtmh"]
 atlas = ExtResource("6_bectd")
@@ -111,6 +112,9 @@ shape = SubResource("RectangleShape2D_kqu6x")
 [node name="Sound" type="Node" parent="." unique_id=1966048489]
 script = ExtResource("8_7thud")
 footstep_sounds = Array[AudioStream]([ExtResource("2_26q78"), ExtResource("3_bectd"), ExtResource("4_wvtmh")])
+
+[node name="AttackSound" type="AudioStreamPlayer" parent="Sound" unique_id=854805691]
+stream = ExtResource("9_a1qjk")
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="Sound" unique_id=825537286]
 stream = ExtResource("3_sglur")

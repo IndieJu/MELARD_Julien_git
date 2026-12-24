@@ -2,9 +2,14 @@ class_name PlayerVisual
 extends Node2D
 
 signal foot_touched_ground
+signal attack_finished
+signal attack_swinged
 
 ## Manual chek of the animation needed to see in which frame the foot touch the ground
 const FOOTSTEP_FRAMES: Array[int] = [0, 4]
+
+## Frame whith the white slash.
+const SWORD_SWING_FRAME: int = 3
 
 @export var jump_transition_speed: float = 125.0
 
@@ -14,6 +19,7 @@ const FOOTSTEP_FRAMES: Array[int] = [0, 4]
 
 func _ready() -> void:
 	_animated_sprite.frame_changed.connect(_on_sprite_frame_changed)
+	_animated_sprite.animation_finished.connect(_on_sprite_animation_finished)
 
 
 func play_double_jump_effect() -> void:
@@ -46,6 +52,8 @@ func _get_animation_name(current_state: Player.State, velocity: Vector2) -> Stri
 			return &"jump_transition"
 		Player.State.FALL:
 			return &"fall"
+		Player.State.ATTACK:
+			return &"attack"
 		Player.State.DEAD:
 			return &"dead"
 		_:
@@ -55,3 +63,9 @@ func _get_animation_name(current_state: Player.State, velocity: Vector2) -> Stri
 func _on_sprite_frame_changed() -> void:
 	if _animated_sprite.animation == &"run" and _animated_sprite.frame in FOOTSTEP_FRAMES:
 		foot_touched_ground.emit()
+	elif _animated_sprite.animation == &"attack" and _animated_sprite.frame == SWORD_SWING_FRAME:
+		attack_swinged.emit()
+		
+func _on_sprite_animation_finished() -> void:
+	if _animated_sprite.animation == &"attack":
+		attack_finished.emit()

@@ -13,6 +13,7 @@ enum State {
 	RUN,
 	JUMP,
 	FALL,
+	ATTACK,
 	DEAD,
 }
 
@@ -26,6 +27,7 @@ enum State {
 
 var _current_state: State = State.IDLE
 var _can_double_jump: bool = false
+var _is_attacking: bool = false
 
 @onready var _visual: PlayerVisual = $Visual
 @onready var _sound: PlayerSound = $Sound
@@ -36,7 +38,8 @@ var _can_double_jump: bool = false
 
 func _ready() -> void:
 	_visual.foot_touched_ground.connect(_sound.play_random_footstep_sound)
-	
+	_visual.attack_finished.connect(_on_attack_finished)
+	_visual.attack_swinged.connect(_sound.play_attack_sound)
 	# The main scene connects this signal after the player is ready so I wait before we send the first value.
 	health_points_changed.emit.call_deferred(_current_health_points)
 	
@@ -45,8 +48,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_apply_gravity_to_velocity(delta) # Should still fall even if dead.
 	if _is_alive():
-		_start_jump_if_possible()
-		_update_horizontal_velocity()
+		_start_attack_if_possible()
+		if not _is_attacking:
+			_start_jump_if_possible()
+			_update_horizontal_velocity()
 	
 	move_and_slide()
 	_update_current_state()
@@ -113,6 +118,13 @@ func _start_jump_if_possible() -> void:
 func _start_jump() -> void:
 	velocity.y = -jump_speed
 	_sound.play_jump_sound()
+
+
+func _start_attack_if_possible() -> void:
+	if not _is_attacking and is_on_floor() and Input.is_action_just_pressed("attack"):
+		_is_attacking = true
+		# Stop the player, no attack in motion animation.
+		velocity.x = 0.0
 	
 	
 func _update_horizontal_velocity() -> void:
@@ -126,6 +138,8 @@ func _is_alive() -> bool:
 func _update_current_state() -> void:
 	if not _is_alive():
 		_current_state = State.DEAD
+	elif _is_attacking:
+		_current_state = State.ATTACK
 	elif not is_on_floor():
 		if velocity.y < 0.0:
 			_current_state = State.JUMP
@@ -135,3 +149,6 @@ func _update_current_state() -> void:
 		_current_state = State.RUN
 	else:
 		_current_state = State.IDLE
+
+func _on_attack_finished() -> void:
+	_is_attacking = false
