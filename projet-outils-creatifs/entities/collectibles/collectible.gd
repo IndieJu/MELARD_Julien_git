@@ -17,7 +17,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 
-# By default, the player can always collect the object, added for the child helath_potion to override
+# By default, the player can always collect the object, added for the child heart to override
 func _can_be_collected_by(_player: Player) -> bool:
 	return true
 

@@ -8,7 +8,9 @@
 [ext_resource type="AudioStream" uid="uid://dobf4awvubksg" path="res://entities/player/sounds/hurt.ogg" id="4_bls4j"]
 [ext_resource type="AudioStream" uid="uid://1fb41yici47j" path="res://entities/player/sounds/footstep/footstep03.ogg" id="4_wvtmh"]
 [ext_resource type="AudioStream" uid="uid://b24j25mafhrrk" path="res://entities/player/sounds/death.ogg" id="5_fkugw"]
+[ext_resource type="Script" uid="uid://bdpr8u5dixneb" path="res://entities/player/player_visual.gd" id="5_wvtmh"]
 [ext_resource type="Texture2D" uid="uid://camvkcs6qyuk4" path="res://entities/player/sprites/vfx/double_jump_vfx.png" id="6_bectd"]
+[ext_resource type="Script" uid="uid://dp73p7uolwvhh" path="res://entities/player/player_sound.gd" id="8_7thud"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wvtmh"]
 atlas = ExtResource("6_bectd")
@@ -86,15 +88,17 @@ size = Vector2(17, 33)
 
 [node name="Player" type="CharacterBody2D" unique_id=802557460]
 script = ExtResource("1_rkbax")
-footstep_sounds = Array[AudioStream]([ExtResource("2_26q78"), ExtResource("3_bectd"), ExtResource("4_wvtmh")])
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1095186452]
+[node name="Visual" type="Node2D" parent="." unique_id=793297739]
+script = ExtResource("5_wvtmh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=1095186452]
 position = Vector2(0, -20)
 sprite_frames = ExtResource("2_abrql")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="DoubleJumpEffect" type="AnimatedSprite2D" parent="." unique_id=1911036068]
+[node name="DoubleJumpEffect" type="AnimatedSprite2D" parent="Visual" unique_id=1911036068]
 visible = false
 top_level = true
 sprite_frames = SubResource("SpriteFrames_4s2n3")
@@ -104,15 +108,19 @@ offset = Vector2(0, 6)
 position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_kqu6x")
 
-[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=825537286]
+[node name="Sound" type="Node" parent="." unique_id=1966048489]
+script = ExtResource("8_7thud")
+footstep_sounds = Array[AudioStream]([ExtResource("2_26q78"), ExtResource("3_bectd"), ExtResource("4_wvtmh")])
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="Sound" unique_id=825537286]
 stream = ExtResource("3_sglur")
 
-[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=608828266]
+[node name="HurtSound" type="AudioStreamPlayer" parent="Sound" unique_id=608828266]
 stream = ExtResource("4_bls4j")
 
-[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=1304688772]
+[node name="DeathSound" type="AudioStreamPlayer" parent="Sound" unique_id=1304688772]
 stream = ExtResource("5_fkugw")
 
-[node name="FootstepSound" type="AudioStreamPlayer" parent="." unique_id=445943660]
+[node name="FootstepSound" type="AudioStreamPlayer" parent="Sound" unique_id=445943660]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=754382248]
