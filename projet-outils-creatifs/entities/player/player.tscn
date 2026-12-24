@@ -96,6 +96,7 @@ autoplay = "idle"
 
 [node name="DoubleJumpEffect" type="AnimatedSprite2D" parent="." unique_id=1911036068]
 visible = false
+top_level = true
 sprite_frames = SubResource("SpriteFrames_4s2n3")
 offset = Vector2(0, 6)
 
